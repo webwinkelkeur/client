@@ -166,7 +166,7 @@ final class ClientTest extends TestCase
         }
 
         $this->assertEquals(2, $counter);
-        $this->assertEquals('frank@example.org', $ratings[0]->getEmail());
+        $this->assertNull($ratings[0]->getEmail());
         $this->assertNull($ratings[1]->getEmail());
     }
 

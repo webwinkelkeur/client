@@ -8,8 +8,6 @@ class Rating extends ResponseAbstract
     public function __construct($ratingData)
     {
         $this->data['name'] = $ratingData->name;
-        // The API no longer returns reviewer email addresses.
-        $this->data['email'] = isset($ratingData->email) ? $ratingData->email : null;
         $this->data['rating'] = $ratingData->rating;
         $this->data['rating_shippingtime'] = $ratingData->ratings->shippingtime;
         $this->data['rating_customerservice'] = $ratingData->ratings->customerservice;
@@ -27,11 +25,12 @@ class Rating extends ResponseAbstract
     }
 
     /**
-     * @deprecated The API no longer returns reviewer email addresses; this returns null.
+     * @deprecated The API no longer returns reviewer email addresses.
+     * @return null
      */
     public function getEmail()
     {
-        return $this->getData('email');
+        return null;
     }
 
     public function getRating()
