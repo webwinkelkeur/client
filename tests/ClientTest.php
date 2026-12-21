@@ -142,7 +142,6 @@ final class ClientTest extends TestCase
                 },
                 {
                     "name": "Pieter",
-                    "email": "pieter@example.net",
                     "rating": 5,
                     "ratings": {
                         "shippingtime": 0,
@@ -159,12 +158,16 @@ final class ClientTest extends TestCase
         }');
 
         $counter = 0;
+        $ratings = [];
         foreach ($this->client->getRatings() as $rating) {
             $counter++;
             $this->assertInstanceOf(ClientResponse\Rating::class, $rating);
+            $ratings[] = $rating;
         }
 
         $this->assertEquals(2, $counter);
+        $this->assertEquals('frank@example.org', $ratings[0]->getEmail());
+        $this->assertNull($ratings[1]->getEmail());
     }
 
     public function testGetRatingsSummary()
