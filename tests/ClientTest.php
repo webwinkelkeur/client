@@ -100,21 +100,25 @@ final class ClientTest extends TestCase
                     "datetimes": {
                         "created": "2018-05-09 09:43:44",
                         "scheduled": "2018-05-12 09:43:44",
-                        "sent": "2018-05-15 09:46:12"
+                        "sent": false
                     }
                 }
             ]
         }');
 
         $counter = 0;
+        $invitations = [];
         foreach ($this->client->getSentInvitations() as $invitation) {
             $counter++;
+            $invitations[] = $invitation;
             $this->assertInstanceOf(ClientResponse\SentInvitation::class, $invitation);
             $this->assertInstanceOf(\DateTimeImmutable::class, $invitation->getCreatedAt());
             $this->assertNull($invitation->getEmail());
         }
 
         $this->assertEquals(2, $counter);
+        $this->assertEquals(new \DateTimeImmutable('2018-05-16 18:01:19'), $invitations[0]->getSentAt());
+        $this->assertNull($invitations[1]->getSentAt());
     }
 
     public function testGetRatings()
