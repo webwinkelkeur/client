@@ -7,7 +7,6 @@ class SentInvitation extends ResponseAbstract
 {
     public function __construct($invitationData)
     {
-        $this->data['email'] = $invitationData->email;
         $this->data['order'] = $invitationData->order;
         $this->data['delay'] = $invitationData->delay;
         $this->data['created'] = new \DateTimeImmutable($invitationData->datetimes->created);
@@ -15,9 +14,13 @@ class SentInvitation extends ResponseAbstract
         $this->data['sent'] = new \DateTimeImmutable($invitationData->datetimes->sent);
     }
 
+    /**
+     * @deprecated The API no longer returns customer email addresses.
+     * @return null
+     */
     public function getEmail()
     {
-        return $this->getData('email');
+        return null;
     }
 
     public function getOrderNumber()

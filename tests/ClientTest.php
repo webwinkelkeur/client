@@ -85,7 +85,7 @@ final class ClientTest extends TestCase
             "total": 2,
             "invitations": [
                 {
-                    "email": "john.doe@example.com",
+                    "email": "to-be-removed@invalid",
                     "order": "3003",
                     "delay": 2,
                     "datetimes": {
@@ -95,7 +95,6 @@ final class ClientTest extends TestCase
                     }
                 },
                 {
-                    "email": "jane.doe@example.net",
                     "order": "5005",
                     "delay": 3,
                     "datetimes": {
@@ -112,6 +111,7 @@ final class ClientTest extends TestCase
             $counter++;
             $this->assertInstanceOf(ClientResponse\SentInvitation::class, $invitation);
             $this->assertInstanceOf(\DateTimeImmutable::class, $invitation->getCreatedAt());
+            $this->assertNull($invitation->getEmail());
         }
 
         $this->assertEquals(2, $counter);
