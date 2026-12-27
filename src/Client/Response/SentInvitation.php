@@ -11,7 +11,10 @@ class SentInvitation extends ResponseAbstract
         $this->data['delay'] = $invitationData->delay;
         $this->data['created'] = new \DateTimeImmutable($invitationData->datetimes->created);
         $this->data['scheduled'] = new \DateTimeImmutable($invitationData->datetimes->scheduled);
-        $this->data['sent'] = new \DateTimeImmutable($invitationData->datetimes->sent);
+        // The API returns false for invitations that haven't been sent yet.
+        $this->data['sent'] = $invitationData->datetimes->sent
+            ? new \DateTimeImmutable($invitationData->datetimes->sent)
+            : null;
     }
 
     /**
@@ -43,6 +46,9 @@ class SentInvitation extends ResponseAbstract
         return $this->getData('scheduled');
     }
 
+    /**
+     * @return \DateTimeImmutable|null Null if the invitation hasn't been sent yet.
+     */
     public function getSentAt()
     {
         return $this->getData('sent');
