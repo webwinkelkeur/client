@@ -50,8 +50,7 @@ try {
 try {
     foreach ($webwinkelKeurClient->getSentInvitations() as $sentInvitation) {
         echo 'Invitation for order ' . $sentInvitation->getOrderNumber()
-            . ' was sent on ' . $sentInvitation->getCreatedAt()->format('r')
-            . ' to ' . $sentInvitation->getEmail() . "\n";
+            . ' was created on ' . $sentInvitation->getCreatedAt()->format('r') . "\n";
     }
 } catch (Client\Exception $e) {
     echo $e->getMessage();
